@@ -40,16 +40,7 @@ const userSchema = new Schema(
       default: false,
     },
   },
-  {
-    timestamps: true,
-    // Never send the password hash in API responses
-    toJSON: {
-      transform: (doc, ret) => {
-        delete ret.password;
-        return ret;
-      },
-    },
-  }
+  { timestamps: true }
 );
 
 const User = mongoose.model("User", userSchema);
