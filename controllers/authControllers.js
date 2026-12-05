@@ -40,7 +40,7 @@ exports.login = async (req, res, next) => {
     if (!validPassword) return next(createError(400, "Password is wrong"));
 
     const token = jwt.sign(
-      { id: user._id, isAdmin: user.isAdmin },
+      { id: user._id, isAdmin: user.isAdmin, role: user.role },
       process.env.JWT_SECRET,
       {
         expiresIn: "1d",
