@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const { connectDB } = require("./utils/dbConnect");
+const { requireLoginExceptPublic } = require("./middleware/auth");
 
 // Routes
 const auth = require("./routes/auth");
@@ -46,6 +47,9 @@ app.use(async (req, res, next) => {
     });
   }
 });
+
+// ─── Login required for everything except the public website routes ─────────
+app.use(requireLoginExceptPublic);
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use("/api/auth", auth);

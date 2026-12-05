@@ -20,15 +20,10 @@ const {
 const router = express.Router();
 
 const multer = require("multer");
-const cloudinary = require("cloudinary").v2;
+const cloudinary = require("../utils/cloudinary");
 const CloudinaryStorage = require("multer-storage-cloudinary").CloudinaryStorage;
 
 //========== for file upload to cloudinary  start here
-cloudinary.config({
-  cloud_name: "dc4vc3r5r", // Add these to your .env file
-  api_key: "362167577134478",
-  api_secret: "piIbepD48vX9OpXpQGqFp_RrSTg",
-});
 
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
