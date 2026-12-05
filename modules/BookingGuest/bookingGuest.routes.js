@@ -8,9 +8,14 @@ const router = express.Router();
 const multer = require("multer");
 const { CloudinaryStorage } = require("multer-storage-cloudinary");
 const { createBookingGuest } = require("./bookingGuest.controller");
-const cloudinary = require("../../utils/cloudinary");
+const cloudinary = require("cloudinary").v2;
 
 //========== for file upload to cloudinary  start here
+cloudinary.config({
+  cloud_name: "dc4vc3r5r", // Add these to your .env file
+  api_key: "362167577134478",
+  api_secret: "piIbepD48vX9OpXpQGqFp_RrSTg",
+});
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {

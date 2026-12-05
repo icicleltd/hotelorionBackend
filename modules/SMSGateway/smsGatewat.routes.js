@@ -17,11 +17,11 @@ SMSGatewayRoutes.post("/send-sms", async (req, res) => {
       headers: {
         "Content-Type": "application/json",
         accept: "application/json",
-        Authorization: `Bearer ${process.env.SMS_API_TOKEN}`,
+        Authorization: "Bearer 236|VQvXvt9s7VM7kkv43Ps90H2Ihtcgnxij9xQgmVMK",
       },
       body: JSON.stringify({
         recipient: "88" + phone,
-        sender_id: process.env.SMS_SENDER_ID || "8809601003749",
+        sender_id: "8809601003749",
         type: "plain",
         message: `Hotel Orion International:
 We truly appreciate your visit. It was a pleasure serving you.`,
